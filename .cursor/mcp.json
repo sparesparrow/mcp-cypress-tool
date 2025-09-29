@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "perplexity-automation": {
+      "command": "node",
+      "args": ["/home/sparrow/mcp/servers/mcp-cypress-tool/mcp-relay-cypress-perplexity.js"],
+      "cwd": "/home/sparrow/mcp/servers/mcp-cypress-tool",
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "perplexity-automation-remote": {
+      "command": "ssh",
+      "args": ["mcp-cypress-remote", "cd /home/sparrow/mcp/servers/mcp-cypress-tool && node mcp-relay-cypress-perplexity.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "SSH_KEY_PATH": "/home/sparrow/.ssh/mcp_cypress_key"
+      }
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": ["-y", "puppeteer-mcp-server"],
+      "env": {
+        "PUPPETEER_HEADLESS": "true",
+        "PUPPETEER_TIMEOUT": "30000"
+      }
+    },
+    "puppeteer-remote": {
+      "command": "ssh",
+      "args": ["mcp-cypress-remote", "npx -y puppeteer-mcp-server"],
+      "env": {
+        "PUPPETEER_HEADLESS": "true",
+        "PUPPETEER_TIMEOUT": "30000",
+        "SSH_KEY_PATH": "/home/sparrow/.ssh/mcp_cypress_key"
+      }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/sparrow"],
+      "env": {}
+    },
+    "filesystem-remote": {
+      "command": "ssh",
+      "args": ["mcp-cypress-remote", "npx -y @modelcontextprotocol/server-filesystem /home/sparrow"],
+      "env": {
+        "SSH_KEY_PATH": "/home/sparrow/.ssh/mcp_cypress_key"
+      }
+    }
+  }
+}

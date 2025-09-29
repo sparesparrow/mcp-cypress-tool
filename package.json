@@ -1,0 +1,28 @@
+{
+  "name": "mcp-perplexity-server",
+  "version": "1.0.0",
+  "description": "MCP server for automating Perplexity AI interactions",
+  "type": "module",
+  "main": "mcp-relay-cypress-perplexity.js",
+  "scripts": {
+    "start": "node mcp-relay-cypress-perplexity.js",
+    "remote:setup": "./remote-ssh.sh setup",
+    "remote:connect": "./remote-ssh.sh connect",
+    "remote:test": "./remote-ssh.sh test",
+    "remote:start": "./remote-mcp-manager.sh start",
+    "remote:stop": "./remote-mcp-manager.sh stop",
+    "remote:status": "./remote-mcp-manager.sh status",
+    "remote:forward": "./remote-mcp-manager.sh forward",
+    "remote:sync": "./remote-mcp-manager.sh sync",
+    "remote:logs": "./remote-mcp-manager.sh logs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "playwright": "^1.40.0",
+    "fs-extra": "^11.2.0",
+    "zod": "^3.22.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
