@@ -1,0 +1,45 @@
+# Development files
+tests/
+.github/
+.vscode/
+.idea/
+
+# Documentation (keep LICENSE and README)
+CONTRIBUTING.md
+CHANGELOG.md
+
+# Environment files
+.env*
+
+# Session data
+perplexity_sessions/
+*.session.json
+
+# Logs
+logs/
+*.log
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD
+.travis.yml
+.gitlab-ci.yml
+
+# Editor files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary
+tmp/
+temp/
+*.tmp

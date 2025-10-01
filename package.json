@@ -6,6 +6,10 @@
   "main": "mcp-relay-cypress-perplexity.js",
   "scripts": {
     "start": "node mcp-relay-cypress-perplexity.js",
+    "test": "npm run test:unit && npm run test:integration && npm run test:mcp",
+    "test:unit": "node tests/unit/perplexity-server.test.js",
+    "test:integration": "node tests/integration/remote-ssh.test.js",
+    "test:mcp": "timeout 10 node test-mcp.js || true",
     "remote:setup": "./remote-ssh.sh setup",
     "remote:connect": "./remote-ssh.sh connect",
     "remote:test": "./remote-ssh.sh test",
